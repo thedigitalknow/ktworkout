@@ -16,6 +16,10 @@ const VIDEOS = {
   "Biceps": [
   ],
   "Triceps": [
+   // ["Triceps 1", ""],
+     ["Triceps 1", "https://www.dropbox.com/scl/fi/g4ojjsybyrke7eo55bfd1/Triceps-1.mp4?rlkey=exu4df321cp96s5x7k77t9yse&st=cz3n2fha&dl=0"],
+     ["Triceps 2", "https://www.dropbox.com/scl/fi/zd42qgjemvl45mdlnai12/Triceps-2.mp4?rlkey=q1vqfiw55vsc9kd0c3f5a7nla&st=wzjc2qq1&dl=0"],
+     ["Triceps 3", "https://www.dropbox.com/scl/fi/vktpzy5c93oi0iqfmvsfc/Triceps-4.mp4?rlkey=2lllfcdw1fczzp3vf6wnpvt92&st=o1rb885r&dl=0"],
   ],
   "Chest": [
   ],

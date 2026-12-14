@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>My Workout</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back" href="index.html">‹ Home</a>
+<h1 id="title"></h1>
+<main id="list"></main>
+<script src="videos.js"></script>
+<script>
+const name = new URLSearchParams(location.search).get("m");
+const all = typeof VIDEOS === "undefined" ? {} : VIDEOS;
+const i = Math.max(Object.keys(all).indexOf(name), 0);
+document.body.style.setProperty("--c", ["#d7383b","#2670c9","#d9a514","#2f9457"][i % 4]);
+title.textContent = name || "Workout";
+
+// Dropbox share link ko direct video link banata hai
+function direct(link) {
+  try {
+    const u = new URL(link.trim());
+    if (u.hostname.endsWith("dropbox.com")) {
+      u.searchParams.delete("dl");
+      u.searchParams.set("raw", "1");
+    }
+    return u.href;
+  } catch { return link; }
+}
+
+let stopCurrent = null; // ek time par ek hi video load hoga
+
+const items = all[name] || [];
+if (!items.length) list.innerHTML = '<p class="note">Abhi koi video nahi hai. videos.js me link add karo.</p>';
+
+items.forEach(([label, link]) => {
+  const box = document.createElement("section");
+  box.className = "video";
+  const h = document.createElement("h2");
+  h.textContent = label;
+  const btn = document.createElement("button");
+  btn.className = "play";
+  btn.innerHTML = "<i>▶</i>Video chalao";
+  box.append(h, btn);
+  list.append(box);
+
+  btn.onclick = () => {
+    if (stopCurrent) stopCurrent();
+    const v = document.createElement("video");
+    v.controls = v.autoplay = v.loop = v.playsInline = true;
+    v.src = direct(link);
+    const stop = () => {
+      v.pause();
+      v.removeAttribute("src");
+      v.load(); // download rok deta hai
+      v.replaceWith(btn);
+    };
+    v.onerror = () => {
+      stop();
+      btn.innerHTML = "<i>↻</i>Video nahi chala. Link check karke dobara tap karo";
+    };
+    stopCurrent = stop;
+    btn.replaceWith(v);
+  };
+});
+</script>
+</body>
+</html>

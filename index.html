@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>My Workout</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>My Workout</h1>
+<main id="list"></main>
+<script src="videos.js"></script>
+<script>
+const colors = ["#d7383b","#2670c9","#d9a514","#2f9457"];
+if (typeof VIDEOS === "undefined") {
+  list.innerHTML = '<p class="note">videos.js me galti hai. Quotes aur comma check karo.</p>';
+} else Object.keys(VIDEOS).forEach((name, i) => {
+  const a = document.createElement("a");
+  a.className = "tile";
+  a.href = "workout.html?m=" + encodeURIComponent(name);
+  a.style.setProperty("--c", colors[i % 4]);
+  a.innerHTML = `<b>${name}</b><span>${VIDEOS[name].length} videos</span>`;
+  list.append(a);
+});
+</script>
+</body>
+</html>
